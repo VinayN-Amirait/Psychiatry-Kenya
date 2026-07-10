@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychiatry.co.ke — Find the Right Psychiatrist, Psychologist or Therapist in Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2430;
+    --ink-soft:#4A5266;
+    --paper:#F7F5F0;
+    --paper-raised:#FFFFFF;
+    --indigo:#273357;
+    --indigo-deep:#1A2340;
+    --teal:#3E8E7E;
+    --teal-deep:#2E6B5F;
+    --amber:#E8A24C;
+    --amber-deep:#C97F2E;
+    --line:#E4E0D6;
+    --radius:14px;
+    --shadow: 0 4px 20px rgba(30,36,48,0.06);
+    --shadow-lg: 0 12px 40px rgba(30,36,48,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--indigo-deep);
+    margin:0;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  section{padding:72px 0;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:2px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    border:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:focus-visible{outline:3px solid var(--amber); outline-offset:2px;}
+  .btn-primary{background:var(--indigo); color:#fff;}
+  .btn-primary:hover{background:var(--indigo-deep); transform:translateY(-1px);}
+  .btn-amber{background:var(--amber); color:var(--indigo-deep);}
+  .btn-amber:hover{background:var(--amber-deep); color:#fff; transform:translateY(-1px);}
+  .btn-outline{background:transparent; color:var(--indigo); border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--indigo); background:#fff;}
+  .btn-teal{background:var(--teal); color:#fff;}
+  .btn-teal:hover{background:var(--teal-deep);}
+  .btn-sm{padding:10px 18px; font-size:13.5px;}
+  .view-all{
+    font-size:14px; font-weight:600; color:var(--teal-deep);
+    display:inline-flex; align-items:center; gap:4px;
+  }
+  .view-all svg{width:14px;height:14px;}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    margin-bottom:36px; gap:20px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(24px,3vw,32px);}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    background:var(--indigo-deep);
+    color:#EDEFF5;
+    font-size:13.5px;
+  }
+  .topbar-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 0;
+  }
+  .topbar nav{display:flex; gap:26px;}
+  .topbar nav a{opacity:.85; transition:opacity .15s;}
+  .topbar nav a:hover{opacity:1;}
+  .topbar-right{display:flex; align-items:center; gap:18px;}
+  .topbar-right a{opacity:.9;}
+  .topbar-right .divider{opacity:.3;}
+
+  .trust-strip{
+    background:var(--indigo);
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .trust-strip .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 32px; flex-wrap:wrap; gap:14px;
+  }
+  .trust-item{
+    display:flex; align-items:center; gap:9px;
+    color:#fff; font-size:13.5px; font-weight:500;
+  }
+  .trust-item svg{width:18px;height:18px; color:var(--amber); flex-shrink:0;}
+
+  .site-header{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    position:sticky; top:0; z-index:50;
+  }
+  .site-header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:'Fraunces',serif; font-size:22px; font-weight:700; color:var(--indigo-deep);}
+  .logo span{color:var(--teal);}
+  .main-nav{display:flex; gap:30px; font-size:14.5px; font-weight:600; color:var(--ink-soft);}
+  .main-nav a:hover{color:var(--indigo-deep);}
+  .header-actions{display:flex; align-items:center; gap:14px;}
+
+  /* ============ HERO ============ */
+  .hero{
+    background: linear-gradient(120deg, #EFEAE0 0%, #F7F5F0 55%);
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(32px,4.2vw,50px);
+    line-height:1.08;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--teal-deep);
+    position:relative;
+  }
+  .hero p.lede{
+    font-size:17px; color:var(--ink-soft); max-width:480px; margin-bottom:28px; line-height:1.6;
+  }
+  .search-card{
+    background:var(--paper-raised);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-lg);
+    padding:22px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr auto;
+    gap:12px;
+    border:1px solid var(--line);
+  }
+  .search-field{display:flex; flex-direction:column; gap:6px;}
+  .search-field label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft);}
+  .search-field input{
+    border:1px solid var(--line); border-radius:9px; padding:11px 12px; font-size:14px; font-family:inherit;
+    background:#FBFAF7;
+  }
+  .search-field input:focus{outline:2px solid var(--teal); outline-offset:1px;}
+  .search-card .btn{align-self:end; padding:12px 26px;}
+  .popular-tags{
+    margin-top:18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13.5px; color:var(--ink-soft);
+  }
+  .popular-tags .tag{
+    background:#fff; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-weight:600; color:var(--indigo);
+    transition:.15s;
+  }
+  .popular-tags .tag:hover{background:var(--indigo); color:#fff; border-color:var(--indigo);}
+  .hero-visual{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    aspect-ratio:4/3.1;
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-visual img{width:100%; height:100%; object-fit:cover;}
+  .hero-badge{
+    position:absolute; bottom:18px; left:18px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(6px);
+    border-radius:12px;
+    padding:12px 16px;
+    display:flex; align-items:center; gap:10px;
+    box-shadow:var(--shadow);
+  }
+  .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:#3EAE7E; box-shadow:0 0 0 4px rgba(62,174,126,.2); animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,174,126,.35);}70%{box-shadow:0 0 0 8px rgba(62,174,126,0);}100%{box-shadow:0 0 0 0 rgba(62,174,126,0);}}
+  .hero-badge span{font-size:13px; font-weight:600;}
+
+  /* ============ FEATURED SPECIALISTS ============ */
+  .card-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+  }
+  .spec-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .spec-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
+  .spec-photo{aspect-ratio:1/0.92; overflow:hidden; position:relative;}
+  .spec-photo img{width:100%; height:100%; object-fit:cover;}
+  .spec-avail{
+    position:absolute; top:12px; right:12px; background:#fff; border-radius:999px;
+    padding:4px 10px 4px 8px; font-size:11px; font-weight:700; display:flex; align-items:center; gap:5px; color:var(--teal-deep);
+    box-shadow:var(--shadow);
+  }
+  .spec-avail .dot{width:7px;height:7px;border-radius:50%;background:#3EAE7E;}
+  .spec-body{padding:16px 18px 18px;}
+  .spec-body h3{font-size:17px; margin-bottom:2px;}
+  .spec-role{font-size:13px; color:var(--teal-deep); font-weight:600; margin-bottom:8px;}
+  .spec-rating{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-soft); margin-bottom:10px;}
+  .spec-rating svg{width:14px;height:14px; color:var(--amber);}
+  .spec-price{font-size:14.5px; font-weight:700; color:var(--indigo-deep); margin-bottom:14px;}
+  .spec-price span{font-weight:500; color:var(--ink-soft); font-size:12.5px;}
+
+  /* ============ ICON GRIDS ============ */
+  .icon-grid{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:16px;
+  }
+  .icon-card{
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:22px 14px; text-align:center; transition:.15s;
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+  }
+  .icon-card:hover{border-color:var(--teal); box-shadow:var(--shadow); transform:translateY(-2px);}
+  .icon-circle{
+    width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:#EEF2ED;
+  }
+  .icon-circle svg{width:24px; height:24px; color:var(--teal-deep);}
+  .icon-card span{font-size:13.5px; font-weight:600; color:var(--ink);}
+  .condition-grid .icon-circle{background:#F2E9DA;}
+  .condition-grid .icon-circle svg{color:var(--amber-deep);}
+
+  .band-alt{background:#F0EDE4;}
+
+  /* ============ TESTIMONIALS ============ */
+  .testi-wrap{max-width:720px; margin:0 auto; text-align:center;}
+  .testi-card{
+    background:#fff; border:1px solid var(--line); border-radius:20px; padding:40px 44px;
+    box-shadow:var(--shadow);
+  }
+  .stars{display:flex; justify-content:center; gap:3px; margin-bottom:18px;}
+  .stars svg{width:18px; height:18px; color:var(--amber);}
+  .testi-quote{font-family:'Fraunces',serif; font-size:22px; line-height:1.5; color:var(--indigo-deep); margin-bottom:20px;}
+  .testi-person{display:flex; align-items:center; justify-content:center; gap:12px;}
+  .testi-person img{width:44px; height:44px; border-radius:50%; object-fit:cover;}
+  .testi-person .name{font-weight:700; font-size:14.5px;}
+  .testi-person .loc{font-size:12.5px; color:var(--ink-soft);}
+  .testi-dots{display:flex; justify-content:center; gap:8px; margin-top:24px;}
+  .testi-dots button{width:8px; height:8px; border-radius:50%; border:none; background:var(--line); cursor:pointer; padding:0;}
+  .testi-dots button.active{background:var(--teal-deep); width:22px; border-radius:6px;}
+
+  /* ============ FAQ ============ */
+  .faq-layout{display:grid; grid-template-columns:1.6fr 1fr; gap:28px; align-items:start;}
+  .faq-item{
+    background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:12px; overflow:hidden;
+  }
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; padding:18px 20px;
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+    font-family:inherit; font-size:15px; font-weight:600; color:var(--ink);
+  }
+  .faq-q svg{width:18px;height:18px; flex-shrink:0; transition:transform .2s; color:var(--teal-deep);}
+  .faq-item.open .faq-q svg{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .faq-a p{padding:0 20px 18px; margin:0; color:var(--ink-soft); font-size:14.5px; line-height:1.6;}
+  .help-card{
+    background:var(--teal-deep); color:#fff; border-radius:16px; padding:30px 26px;
+    text-align:center; position:sticky; top:110px;
+  }
+  .help-card svg{width:34px; height:34px; margin-bottom:12px; color:var(--amber);}
+  .help-card h3{color:#fff; font-size:19px; margin-bottom:8px;}
+  .help-card p{font-size:13.5px; opacity:.9; margin-bottom:20px; line-height:1.5;}
+  .help-card .btn{width:100%;}
+
+  /* ============ FOOTER ============ */
+  .site-footer{background:var(--indigo-deep); color:#C9CDDA; padding:60px 0 0;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.3fr repeat(5,1fr); gap:24px; padding-bottom:44px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-grid h4{color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:16px;}
+  .footer-grid ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .footer-grid a{font-size:14px; color:#C9CDDA; transition:.15s;}
+  .footer-grid a:hover{color:#fff;}
+  .footer-brand p{font-size:13.5px; line-height:1.6; color:#A9AFC2; margin:14px 0 18px;}
+  .social-row{display:flex; gap:10px;}
+  .social-row a{
+    width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-row a svg{width:16px; height:16px;}
+  .newsletter{display:flex; gap:8px; margin-top:10px;}
+  .newsletter input{
+    flex:1; min-width:0; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:#fff; font-family:inherit; font-size:13px;
+  }
+  .newsletter input::placeholder{color:#8890A6;}
+  .newsletter .btn{padding:10px 16px; font-size:13px;}
+  .bottom-bar{padding:22px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .bottom-bar .legal{display:flex; gap:20px; font-size:13px;}
+  .bottom-bar .legal a:hover{color:#fff;}
+  .badges{display:flex; gap:18px; font-size:12.5px;}
+  .badges .badge{display:flex; align-items:center; gap:6px;}
+  .badges svg{width:16px;height:16px; color:var(--amber);}
+  .copyright{font-size:13px; color:#8890A6;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .card-grid{grid-template-columns:repeat(2,1fr);}
+    .icon-grid{grid-template-columns:repeat(3,1fr);}
+    .faq-layout{grid-template-columns:1fr;}
+    .help-card{position:static;}
+    .footer-grid{grid-template-columns:1fr 1fr 1fr;}
+    .main-nav{display:none;}
+    .trust-strip .wrap{justify-content:flex-start;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    section{padding:52px 0;}
+    .search-card{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:1fr 1fr;}
+    .icon-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .topbar nav{display:none;}
+    .bottom-bar{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 1. TOP BAR + TRUST STRIP ================= -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <nav>
+      <a href="#">About Us</a>
+      <a href="#">For Professionals</a>
+      <a href="#faq">FAQs</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="topbar-right">
+      <a href="#">Login</a>
+      <span class="divider">/</span>
+      <a href="#">Register</a>
+    </div>
+  </div>
+</div>
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>
+      Verified Professionals
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+      Online &amp; In-Person Consultations
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      Book Online 24/7
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Trusted by 1,000+ Patients
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="logo">Psychiatry<span>.co.ke</span></div>
+    <nav class="main-nav">
+      <a href="#specialists">Specialists</a>
+      <a href="#conditions">Conditions</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="btn btn-outline btn-sm">Login</a>
+      <a href="#" class="btn btn-primary btn-sm">Book Appointment</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 2. HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Kenya's Mental Health Directory</div>
+        <h1>Find the Right <em>Psychiatrist, Psychologist</em> or Therapist in Kenya</h1>
+        <p class="lede">Compare verified experts, read real patient reviews, and book an online or in-person consultation in minutes.</p>
+
+        <div class="search-card">
+          <div class="search-field">
+            <label for="search-condition">Search by condition</label>
+            <input id="search-condition" type="text" placeholder="e.g. ADHD, Depression">
+          </div>
+          <div class="search-field">
+            <label for="search-specialist">Search by specialist</label>
+            <input id="search-specialist" type="text" placeholder="e.g. Psychiatrist, Psychologist">
+          </div>
+          <div class="search-field">
+            <label for="search-location">Search by location</label>
+            <input id="search-location" type="text" placeholder="e.g. Nairobi, Mombasa">
+          </div>
+          <button class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            Search
+          </button>
+        </div>
+
+        <div class="popular-tags">
+          <span>Popular:</span>
+          <a class="tag" href="#conditions">ADHD</a>
+          <a class="tag" href="#conditions">Depression</a>
+          <a class="tag" href="#conditions">Anxiety</a>
+          <a class="tag" href="#conditions">Bipolar Disorder</a>
+          <a class="tag" href="#conditions">Addiction</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=900&auto=format&fit=crop" alt="Smiling female clinician reviewing patient notes on a tablet">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>240+ specialists online now</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. FEATURED SPECIALISTS ================= -->
+<section id="specialists">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Meet the Team</div>
+        <h2>Featured Specialists</h2>
+      </div>
+      <a href="#" class="view-all">View all specialists <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="card-grid">
+
+      <div class="spec-card">
+        <div class="spec-photo">
+          <img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?q=80&w=500&auto=format&fit=crop" alt="Dr. Mucheru Wangũmbi">
+          <div class="spec-avail"><span class="dot"></span>Today</div>
+        </div>
+        <div class="spec-body">
+          <h3>Dr. Mucheru Wangũmbi</h3>
+          <div class="spec-role">Psychiatrist</div>
+          <div class="spec-rating">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            4.9 <span style="color:var(--ink-soft);">(110)</span>
+          </div>
+          <div class="spec-price">KSh 3,000 <span>/ session</span></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;">Book Now</button>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-photo">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=500&auto=format&fit=crop" alt="Dr. Sylvia Wambui">
+          <div class="spec-avail"><span class="dot"></span>Today</div>
+        </div>
+        <div class="spec-body">
+          <h3>Dr. Sylvia Wambui</h3>
+          <div class="spec-role">Psychiatrist</div>
+          <div class="spec-rating">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            4.8 <span style="color:var(--ink-soft);">(96)</span>
+          </div>
+          <div class="spec-price">KSh 3,000 <span>/ session</span></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;">Book Now</button>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-photo">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=500&auto=format&fit=crop" alt="Dr. Samuel Kamoche Njambi">
+          <div class="spec-avail"><span class="dot"></span>Tomorrow</div>
+        </div>
+        <div class="spec-body">
+          <h3>Dr. Samuel Kamoche Njambi</h3>
+          <div class="spec-role">Psychiatrist</div>
+          <div class="spec-rating">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            4.9 <span style="color:var(--ink-soft);">(150)</span>
+          </div>
+          <div class="spec-price">KSh 3,000 <span>/ session</span></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;">Book Now</button>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-photo">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=500&auto=format&fit=crop" alt="Mercy Mueni">
+          <div class="spec-avail"><span class="dot"></span>Today</div>
+        </div>
+        <div class="spec-body">
+          <h3>Mercy Mueni</h3>
+          <div class="spec-role">Psychologist</div>
+          <div class="spec-rating">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            4.8 <span style="color:var(--ink-soft);">(70)</span>
+          </div>
+          <div class="spec-price">KSh 2,500 <span>/ session</span></div>
+          <button class="btn btn-primary btn-sm" style="width:100%;">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. BROWSE BY SPECIALIST TYPE ================= -->
+<section class="band-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Directory</div>
+        <h2>Browse by Specialist Type</h2>
+      </div>
+      <a href="#" class="view-all">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="icon-grid">
+      <a class="icon-card" href="#">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0114 0v1"/></svg></div>
+        <span>Psychiatrists</span>
+      </a>
+      <a class="icon-card" href="#">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3a3 3 0 013 3v1a4 4 0 01-1 8 4 4 0 010 8M15 3a3 3 0 00-3 3v13"/></svg></div>
+        <span>Psychologists</span>
+      </a>
+      <a class="icon-card" href="#">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span>Therapists</span>
+      </a>
+      <a class="icon-card" href="#">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2 21v-1a5 5 0 015-5h1a5 5 0 015 5v1M15 21v-.6a4 4 0 013.6-4"/></svg></div>
+        <span>Child Psychiatrists</span>
+      </a>
+      <a class="icon-card" href="#">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6M12 21v-3M4.2 7.8l4.2 2.4M15.6 13.8l4.2 2.4M4.2 16.2l4.2-2.4M15.6 10.2l4.2-2.4"/><circle cx="12" cy="12" r="2.4"/></svg></div>
+        <span>Addiction Specialists</span>
+      </a>
+      <a class="icon-card" href="#">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="9" r="3"/><circle cx="15.5" cy="9" r="3"/><path d="M2.5 21v-1a5 5 0 015-5h2a5 5 0 015 5M11.5 21v-1a5 5 0 015-5h.5a5 5 0 015 5"/></svg></div>
+        <span>Couples Therapists</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. BROWSE BY CONDITION ================= -->
+<section id="conditions">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Not Sure Where to Start?</div>
+        <h2>Browse by Condition</h2>
+      </div>
+      <a href="#" class="view-all">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="icon-grid condition-grid" style="grid-template-columns:repeat(7,1fr);">
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><span>ADHD</span></a>
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3a4 4 0 014 4v10a4 4 0 01-8 0V9a2 2 0 114 0v6"/></svg></div><span>Autism</span></a>
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 000 18M12 3a9 9 0 010 18"/></svg></div><span>Depression</span></a>
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17c1.5-6 4-9 8-9s6.5 3 8 9M4 17h16"/></svg></div><span>Anxiety</span></a>
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/></svg></div><span>Bipolar Disorder</span></a>
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1116 0M4 12a8 8 0 0016 0" /><path d="M12 4v2M12 18v2"/></svg></div><span>OCD</span></a>
+      <a class="icon-card" href="#"><div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0114 0v1"/><path d="M2 21l20-18"/></svg></div><span>PTSD</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. TESTIMONIALS ================= -->
+<section class="band-alt" id="testimonials">
+  <div class="wrap">
+    <div class="section-head" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+      <div class="eyebrow">Real Stories</div>
+      <h2>What Our Patients Say</h2>
+    </div>
+    <div class="testi-wrap">
+      <div class="testi-card">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+        </div>
+        <p class="testi-quote" id="testi-quote">"The online consultation was convenient and professional. I got the help I needed from the comfort of my home."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Patient portrait">
+          <div>
+            <div class="name" id="testi-name">Wanjiru K.</div>
+            <div class="loc" id="testi-loc">Patient, Nairobi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-dots" id="testi-dots">
+        <button class="active" data-i="0" aria-label="Testimonial 1"></button>
+        <button data-i="1" aria-label="Testimonial 2"></button>
+        <button data-i="2" aria-label="Testimonial 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Good to Know</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <a href="#" class="view-all">View all FAQs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="faq-layout">
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">How do I book an appointment? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Choose a specialist by condition, type, or location, pick an available time slot, and confirm your booking online. You'll get an instant confirmation by SMS and email.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is online consultation available across Kenya? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Yes. Every specialist on Psychiatry.co.ke offers secure video consultations, so you can get support from anywhere in Kenya, not just major cities.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you issue prescriptions online? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Licensed psychiatrists can issue prescriptions after an online consultation where clinically appropriate, and can send them directly to a pharmacy near you.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What payment methods do you accept? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>We accept M-Pesa, major debit and credit cards, and select insurance covers. Payment is required to confirm each booking.</p></div>
+        </div>
+      </div>
+      <div class="help-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-8.5 8.5H8l-5 2 1.5-4.5A8.5 8.5 0 1121 11.5z"/></svg>
+        <h3>Need Help?</h3>
+        <p>Chat with our team on WhatsApp for booking help or general questions, any day of the week.</p>
+        <a href="#" class="btn btn-amber">Chat Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;">Psychiatry<span style="color:var(--teal);">.co.ke</span></div>
+        <p>Kenya's directory for verified psychiatrists, psychologists and therapists. Compare, book and consult with confidence.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 22v-9h3l.5-3.5H13V7.2c0-1 .3-1.7 1.8-1.7H17V2.3C16.6 2.2 15.4 2 14 2c-2.9 0-4.9 1.8-4.9 5v2.5H6V13h3.1v9H13z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Conditions</h4>
+        <ul>
+          <li><a href="#">ADHD</a></li>
+          <li><a href="#">Autism</a></li>
+          <li><a href="#">Depression</a></li>
+          <li><a href="#">Anxiety</a></li>
+          <li><a href="#">Bipolar Disorder</a></li>
+          <li><a href="#" class="view-all" style="color:var(--teal);">View all →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Specialists</h4>
+        <ul>
+          <li><a href="#">Psychiatrists</a></li>
+          <li><a href="#">Psychologists</a></li>
+          <li><a href="#">Therapists</a></li>
+          <li><a href="#">Child Psychiatrists</a></li>
+          <li><a href="#">Addiction Specialists</a></li>
+          <li><a href="#" class="view-all" style="color:var(--teal);">View all →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Locations</h4>
+        <ul>
+          <li><a href="#">Nairobi</a></li>
+          <li><a href="#">Mombasa</a></li>
+          <li><a href="#">Kisumu</a></li>
+          <li><a href="#">Nakuru</a></li>
+          <li><a href="#">Eldoret</a></li>
+          <li><a href="#" class="view-all" style="color:var(--teal);">View all →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Online Services</h4>
+        <ul>
+          <li><a href="#">Online Consultation</a></li>
+          <li><a href="#">ADHD Assessment</a></li>
+          <li><a href="#">Autism Assessment</a></li>
+          <li><a href="#">Mental Health Tests</a></li>
+        </ul>
+        <h4 style="margin-top:22px;">Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">For Professionals</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <p style="font-size:13px; margin:0 0 12px; color:#A9AFC2;">Join our newsletter for mental health tips and updates.</p>
+        <form class="newsletter" onsubmit="return false;">
+          <input type="email" placeholder="Your email" aria-label="Email for newsletter">
+          <button class="btn btn-teal">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= 9. BOTTOM BAR ================= -->
+    <div class="bottom-bar">
+      <div class="copyright">© 2025 Psychiatry.co.ke. All Rights Reserved.</div>
+      <div class="legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+      <div class="badges">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/></svg>Verified &amp; Secure</div>
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Data Protection Guaranteed</div>
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>HIPAA Compliant</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Testimonial carousel
+  const testimonials = [
+    { quote: '"The online consultation was convenient and professional. I got the help I needed from the comfort of my home."', name: 'Wanjiru K.', loc: 'Patient, Nairobi' },
+    { quote: '"Booking took two minutes and my therapist called on time. It finally felt easy to ask for help."', name: 'Otieno M.', loc: 'Patient, Kisumu' },
+    { quote: '"I found a child psychiatrist for my son within a day. The reviews helped me choose with confidence."', name: 'Amina H.', loc: 'Patient, Mombasa' }
+  ];
+  let testiIndex = 0;
+  const quoteEl = document.getElementById('testi-quote');
+  const nameEl = document.getElementById('testi-name');
+  const locEl = document.getElementById('testi-loc');
+  const dots = document.querySelectorAll('#testi-dots button');
+
+  function showTestimonial(i) {
+    testiIndex = i;
+    quoteEl.textContent = testimonials[i].quote;
+    nameEl.textContent = testimonials[i].name;
+    locEl.textContent = testimonials[i].loc;
+    dots.forEach((d, di) => d.classList.toggle('active', di === i));
+  }
+  dots.forEach(dot => dot.addEventListener('click', () => showTestimonial(parseInt(dot.dataset.i))));
+  setInterval(() => showTestimonial((testiIndex + 1) % testimonials.length), 6000);
+</script>
+</body>
+</html>
